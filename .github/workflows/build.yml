@@ -1,0 +1,43 @@
+
+name: thirtytw0 Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ui-build:
+    name: ARM64 UI Testing Build
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build ARM64 UI application
+        run: |
+          xcodebuild \
+            -project thirtytw0.xcodeproj \
+            -scheme thirtytw0 \
+            -sdk iphoneos \
+            -configuration Debug \
+            -derivedDataPath build \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload ARM64 UI build
+        uses: actions/upload-artifact@v4
+        with:
+          name: thirtytw0-arm64-ui-testing
+          path: build/Build/Products/Debug-iphoneos/thirtytw0.app
