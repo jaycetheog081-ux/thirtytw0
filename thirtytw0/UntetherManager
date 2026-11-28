@@ -1,0 +1,24 @@
+
+import Foundation
+
+final class UntetherManager {
+
+    static let shared = UntetherManager()
+
+    enum State {
+        case unavailable
+        case researching
+        case integrated
+    }
+
+    private(set) var state: State = .researching
+
+    private init() {}
+
+    var isReady: Bool {
+        if case .integrated = state {
+            return true
+        }
+        return false
+    }
+}
