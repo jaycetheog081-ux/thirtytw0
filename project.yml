@@ -1,0 +1,31 @@
+
+name: thirtytw0
+
+options:
+  bundleIdPrefix: com.thirtytw0
+  deploymentTarget:
+    iOS: "7.0"
+
+settings:
+  base:
+    PRODUCT_NAME: thirtytw0
+    PRODUCT_BUNDLE_IDENTIFIER: com.thirtytw0.app
+    IPHONEOS_DEPLOYMENT_TARGET: "7.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: thirtytw0
+    INFOPLIST_KEY_UIRequiresFullScreen: YES
+    CLANG_ENABLE_OBJC_ARC: YES
+    ENABLE_BITCODE: NO
+    CODE_SIGNING_ALLOWED: NO
+
+targets:
+  thirtytw0:
+    type: application
+    platform: iOS
+    sources:
+      - path: thirtytw0
+    settings:
+      base:
+        SUPPORTS_MACCATALYST: NO
+        SWIFT_VERSION: ""
